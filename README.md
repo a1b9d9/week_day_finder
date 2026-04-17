@@ -10,12 +10,13 @@ A Flutter mobile client that finds which **months of the year** (within a year r
 2. [Architecture overview](#architecture-overview)
 3. [Project structure](#project-structure)
 4. [Prerequisites](#prerequisites)
-5. [Run from A to Z](#run-from-a-to-z)
-6. [Configuring the server URL from the UI](#configuring-the-server-url-from-the-ui)
-7. [How the backend is called](#how-the-backend-is-called)
-8. [Local cache (SQLite)](#local-cache-sqlite)
-9. [Troubleshooting](#troubleshooting)
-10. [Tech stack](#tech-stack)
+5. [Pre-built release APK (Google Drive)](#pre-built-release-apk-google-drive)
+6. [Run from A to Z](#run-from-a-to-z)
+7. [Configuring the server URL from the UI](#configuring-the-server-url-from-the-ui)
+8. [How the backend is called](#how-the-backend-is-called)
+9. [Local cache (SQLite)](#local-cache-sqlite)
+10. [Troubleshooting](#troubleshooting)
+11. [Tech stack](#tech-stack)
 
 ---
 
@@ -120,6 +121,22 @@ Verify Flutter first:
 flutter --version
 flutter doctor
 ```
+
+---
+
+## Pre-built release APK (Google Drive)
+
+You can install a **release build** of the app without compiling locally:
+
+**Download:** [weekday.apk on Google Drive](https://drive.google.com/file/d/1knXeCfRCR0h0-HhTxK2rMILK8wN8ARxt/view?usp=sharing)
+
+**Important:** This app is **not standalone**. It expects your **Django backend** to be running and reachable (see [How the backend is called](#how-the-backend-is-called)). Before using the APK:
+
+1. Start the API on your machine or server (for example `python manage.py runserver 0.0.0.0:8000`).
+2. On the phone, open the app and tap the **settings** icon (top-right on the search screen).
+3. Set the **base URL** to match your setup (for a physical phone on the same Wi‑Fi, use your PC’s LAN address, e.g. `http://192.168.x.x:8000`; Android emulator often uses `http://10.0.2.2:8000`).
+
+If the backend is down or the URL is wrong, searches will fail until you fix connectivity and the saved URL.
 
 ---
 
